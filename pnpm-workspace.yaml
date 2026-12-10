@@ -4,11 +4,13 @@ allowBuilds:
   protobufjs: false
   sharp: true
 minimumReleaseAgeExclude:
-  - '@astrojs/internal-helpers@0.13.0'
-  - '@astrojs/markdown-satteri@0.4.4'
+  - '@astrojs/internal-helpers@0.13.0 || 0.14.0'
+  - '@astrojs/markdown-satteri@0.4.4 || 0.5.0'
   - '@astrojs/prism@4.1.0'
   - '@astrojs/telemetry@3.4.0'
-  - astro@7.4.0
+  - astro@7.4.0 || 7.5.0
+  - '@astrojs/runtime@0.1.4'
+  - '@astrojs/vite-plugin-astro@0.1.5'
 overrides:
   rollup: 4.62.2
   yaml: 2.9.0
