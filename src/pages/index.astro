@@ -16,7 +16,6 @@ import frontImage from "../assets/site/front.jpg";
 import peopleImage from "../assets/site/people.jpg";
 
 const site = Astro.site ?? new URL("https://resonara.com");
-const poster = await getImage({ src: posterImage, width: 1280, format: "webp" });
 const logo = await getImage({ src: productImage, width: 1200, format: "jpg" });
 
 const jsonLd = {
@@ -36,7 +35,10 @@ const jsonLd = {
   ],
 };
 
-const stripSizes = "(max-width: 700px) 100vw, 380px";
+// On phones the first picture spans the row and the other two share it.
+const stripSizes = "(max-width: 700px) calc(100vw - 32px), 380px";
+const stripHalfSizes = "(max-width: 700px) calc(50vw - 22px), 380px";
+const stripWidths = [400, 600, 800, 1200];
 ---
 
 <SiteLayout
@@ -65,13 +67,22 @@ const stripSizes = "(max-width: 700px) 100vw, 380px";
         </div>
         <div class="hero-media">
           <div class="video-slot">
+            {/* The still frame is an ordinary image under the film, so the browser can pick a size that
+                fits the screen and load it first. The film covers it once it starts playing. */}
+            <Image
+              src={posterImage}
+              alt=""
+              class="vs-poster"
+              widths={[480, 672, 800, 960, 1080, 1280]}
+              sizes="(max-width: 899px) calc(100vw - 32px), 650px"
+              priority
+            />
             <video
               id="hero-video"
               muted
               loop
               playsinline
               preload="none"
-              poster={poster.src}
               data-src={heroVideo}
               data-src-small={heroVideoSmall}
               aria-label="Resonara intro film: real singing bowls played live in a studio, a spa and a workplace"
@@ -103,15 +114,15 @@ const stripSizes = "(max-width: 700px) 100vw, 380px";
       </div>
       <div class="vis-strip">
         <figure>
-          <Image src={detailImage} alt="A hand-forged bronze Resonara bowl resting on a padded cradle on the teak cabinet" widths={[400, 800, 1200]} sizes={stripSizes} />
+          <Image src={detailImage} alt="A hand-forged bronze Resonara bowl resting on a padded cradle on the teak cabinet" widths={stripWidths} sizes={stripSizes} />
           <figcaption>Hand-forged bronze</figcaption>
         </figure>
         <figure>
-          <Image src={frontImage} alt="The Resonara instrument: three bronze bowls and their mallets on a teak cabinet" widths={[400, 800, 1200]} sizes={stripSizes} />
+          <Image src={frontImage} alt="The Resonara instrument: three bronze bowls and their mallets on a teak cabinet" widths={stripWidths} sizes={stripHalfSizes} />
           <figcaption>Three bowls, one instrument</figcaption>
         </figure>
         <figure>
-          <Image src={peopleImage} alt="Two people resting on yoga mats in front of the Resonara instrument" widths={[400, 800, 1200]} sizes={stripSizes} />
+          <Image src={peopleImage} alt="Two people resting on yoga mats in front of the Resonara instrument" widths={stripWidths} sizes={stripHalfSizes} />
           <figcaption>Played live in the room</figcaption>
         </figure>
       </div>
@@ -155,7 +166,7 @@ const stripSizes = "(max-width: 700px) 100vw, 380px";
             <li>Breathwork</li>
             <li>Yoga Nidra</li>
           </ul>
-          <div class="row"><a href="/studios/" class="link-arrow">Explore for studios →</a><a href="/waitlist/?seg=studio" class="btn btn-ghost">Join the waitlist</a></div>
+          <div class="row"><a href="/studios/" class="link-arrow">Explore for studios →</a><a href="/waitlist/?seg=studio" class="btn btn-ghost" aria-label="Join the waitlist for studios">Join the waitlist</a></div>
         </article>
         <article class="seg-card">
           <span class="eyebrow" style="margin:0">Workplaces</span>
@@ -166,7 +177,7 @@ const stripSizes = "(max-width: 700px) 100vw, 380px";
             <li>Wellness rooms</li>
             <li>15-minute resets</li>
           </ul>
-          <div class="row"><a href="/workplaces/" class="link-arrow">Explore for workplaces →</a><a href="/waitlist/?seg=workplace" class="btn btn-ghost">Join the waitlist</a></div>
+          <div class="row"><a href="/workplaces/" class="link-arrow">Explore for workplaces →</a><a href="/waitlist/?seg=workplace" class="btn btn-ghost" aria-label="Join the waitlist for workplaces">Join the waitlist</a></div>
         </article>
         <article class="seg-card">
           <span class="eyebrow" style="margin:0">Spas &amp; wellness resorts</span>
@@ -177,7 +188,7 @@ const stripSizes = "(max-width: 700px) 100vw, 380px";
             <li>Couples suites</li>
             <li>Relaxation lounges</li>
           </ul>
-          <div class="row"><a href="/spas/" class="link-arrow">Explore for spas →</a><a href="/waitlist/?seg=spa" class="btn btn-ghost">Join the waitlist</a></div>
+          <div class="row"><a href="/spas/" class="link-arrow">Explore for spas →</a><a href="/waitlist/?seg=spa" class="btn btn-ghost" aria-label="Join the waitlist for spas">Join the waitlist</a></div>
         </article>
       </div>
     </div>
@@ -242,7 +253,7 @@ const stripSizes = "(max-width: 700px) 100vw, 380px";
   /* ---------- Hero film: autoplays muted; the two buttons toggle sound and playback ----------
      The script picks the file: a 640 px encode (about 1.6 MB) on phones, the 720p one (about 3.8 MB) elsewhere.
      Nothing is downloaded until playback starts, and it does not start by itself for visitors who asked for
-     reduced motion or have data saver on; they see the poster and can press Play. */
+     reduced motion or have data saver on; they see the still image under the film and can press Play. */
   const video = document.getElementById("hero-video") as HTMLVideoElement | null;
   const soundBtn = document.getElementById("hero-sound");
   const pauseBtn = document.getElementById("hero-pause");

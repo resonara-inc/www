@@ -10,6 +10,11 @@ export default defineConfig({
     prefetchAll: true,
     defaultStrategy: "hover",
   },
+  build: {
+    // One stylesheet for the whole site, about 8 KB compressed. Putting it in the page saves the
+    // extra request that otherwise holds up the first paint.
+    inlineStylesheets: "always",
+  },
   image: {
     // Sharp is the default — converts to WebP, resizes, compresses at build time
     quality: 75,

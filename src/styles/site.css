@@ -60,8 +60,8 @@
   --fs-xl:clamp(1.45rem,1.2rem + 1vw,1.9rem); --fs-2xl:clamp(1.9rem,1.4rem + 2.2vw,2.9rem); --fs-3xl:clamp(2.4rem,1.5rem + 3.9vw,4.3rem);
   --radius:6px; --maxw:1180px;
   /* The logo is drawn as a mask so it takes the theme's --logo colour. */
-  --mark:url("../assets/site/logo-mark.png");
-  --word:url("../assets/site/logo-word.png");
+  --mark:url("../assets/site/logo-mark.webp");
+  --word:url("../assets/site/logo-word.webp");
   padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
 }
 /* Keep the two dark blocks identical: the first follows the system, the second is the explicit choice. */
@@ -178,7 +178,8 @@ button{font:inherit;color:inherit}
 .band-night .beat-canvas{margin:calc(-1 * clamp(24px,3vw,48px)) 0 clamp(28px,4vw,48px)}
 
 .video-slot{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;border-radius:12px;overflow:hidden;background:#0B100E}
-.video-slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.video-slot video,.video-slot .vs-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.video-slot .vs-poster{aspect-ratio:auto;border-radius:0}
 .vs-btn{position:absolute;bottom:12px;z-index:2;border:1px solid rgba(250,250,247,.5);background:rgba(11,16,14,.55);color:#FAFAF7;font:inherit;font-size:.8rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vs-btn:hover{background:rgba(11,16,14,.75)}
 .vs-sound{right:12px}
@@ -227,6 +228,7 @@ button{font:inherit;color:inherit}
 .bl-note b{font-size:1.05rem}
 .bl-note span{font-size:var(--fs-sm);color:var(--ink-2)}
 .beatlands figcaption{text-align:center}
+.bl-chart{display:flex;flex-direction:column}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:760px){.ways{grid-template-columns:minmax(0,1fr)}}
 .way{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -422,7 +424,7 @@ figure{margin:0}
 .mark-parts{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,32px) clamp(24px,3vw,40px)}
 .mark-parts li{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .mark-parts .mp-num{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;color:var(--copper-ink)}
-.mark-parts h3{font-size:1.25rem;color:var(--heading)}
+.mark-parts h3{font-size:1.25rem;color:color-mix(in srgb,var(--heading) 93%,#000)}
 .mark-parts p{color:var(--ink-2);font-size:var(--fs-sm)}
 .mark-close{margin-top:clamp(32px,4vw,48px);font-family:var(--font-display);font-size:clamp(1.25rem,1.05rem + .8vw,1.7rem);line-height:1.35;color:var(--heading);max-width:36ch}
 .symbol-mark{width:180px;height:180px;background:var(--logo);-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat}
