@@ -18,7 +18,7 @@ export const FOUNDERS: Person[] = [
   {
     name: "Ajay Sharma",
     title: "Co-Founder & Inventor",
-    bio: "Ajay invented Resonara to automate the sound of Himalayan singing bowls, so a centuries-old practice can be part of everyday life. He has spent 25 years in Asian capital markets at Morgan Stanley, CLSA and Edelweiss, where he is President, and is a serial entrepreneur and the bestselling author of G2G: Good to Great to Gone. He studied at IIT Varanasi and IIM Ahmedabad.",
+    bio: "Ajay invented Resonara to automate the sound of Himalayan singing bowls, chimes and columns, so that a centuries-old practice can be part of everyday life. He has spent 25 years in Asian capital markets, at Morgan Stanley, CLSA and Edelweiss. A serial entrepreneur, he is also the bestselling author of G2G: Good to Great to Gone. He studied at IIT Varanasi and IIM Ahmedabad.",
     photo: headAjay,
   },
   {
