@@ -104,7 +104,7 @@ const symbolParts = [
         {
           FOUNDERS.map((person) => (
             <div class="person">
-              <Image src={person.photo} alt={person.name} class="avatar" style="object-fit:cover" widths={[240, 480, 800]} sizes="(max-width: 560px) 50vw, 290px" />
+              <Image src={person.photo} alt={person.name} class="avatar" style="object-fit:cover" widths={[240, 290, 320, 400, 480, 580, 800]} sizes="(max-width: 560px) calc(50vw - 25px), 290px" />
               <h3>{person.name}</h3>
               <span class="title">{person.title}</span>
               <p>{person.bio}</p>
