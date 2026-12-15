@@ -180,6 +180,9 @@ button{font:inherit;color:inherit}
 .video-slot{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;border-radius:12px;overflow:hidden;background:#0B100E}
 .video-slot video,.video-slot .vs-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .video-slot .vs-poster{aspect-ratio:auto;border-radius:0}
+/* The film stays invisible until it is actually playing, so the still image under it shows in every browser. */
+.video-slot video{opacity:0;transition:opacity .25s}
+.video-slot video.is-live{opacity:1}
 .vs-btn{position:absolute;bottom:12px;z-index:2;border:1px solid rgba(250,250,247,.5);background:rgba(11,16,14,.55);color:#FAFAF7;font:inherit;font-size:.8rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vs-btn:hover{background:rgba(11,16,14,.75)}
 .vs-sound{right:12px}

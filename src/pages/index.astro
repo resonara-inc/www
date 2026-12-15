@@ -272,6 +272,7 @@ const stripWidths = [400, 600, 800, 1200];
     if (reduceMotion || saveData) showPaused(true);
     else play();
 
+    video.addEventListener("playing", () => video.classList.add("is-live"), { once: true });
     video.addEventListener("pause", () => showPaused(true));
     video.addEventListener("play", () => showPaused(false));
     pauseBtn.addEventListener("click", () => (video.paused ? play() : video.pause()));
